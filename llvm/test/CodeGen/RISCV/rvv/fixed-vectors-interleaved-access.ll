@@ -643,7 +643,7 @@ define {<8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>} @load_
 ; RV32-NEXT:    vl8r.v v8, (a1) # vscale x 64-byte Folded Reload
 ; RV32-NEXT:    vsetvli zero, zero, e32, m4, ta, mu
 ; RV32-NEXT:    vslideup.vi v16, v8, 2
-; RV32-NEXT:    vmv1r.v v0, v3
+; RV32-NEXT:    vmmv.m v0, v3
 ; RV32-NEXT:    csrr a1, vlenb
 ; RV32-NEXT:    li a4, 68
 ; RV32-NEXT:    mul a1, a1, a4
@@ -1032,7 +1032,7 @@ define {<8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>} @load_
 ; RV64-NEXT:    vs8r.v v0, (a2) # vscale x 64-byte Folded Spill
 ; RV64-NEXT:    vsetivli zero, 8, e64, m4, ta, mu
 ; RV64-NEXT:    vslideup.vi v8, v16, 1
-; RV64-NEXT:    vmv1r.v v0, v22
+; RV64-NEXT:    vmmv.m v0, v22
 ; RV64-NEXT:    csrr a2, vlenb
 ; RV64-NEXT:    li a3, 52
 ; RV64-NEXT:    mul a2, a2, a3
@@ -1108,7 +1108,7 @@ define {<8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>} @load_
 ; RV64-NEXT:    vslidedown.vi v20, v16, 1
 ; RV64-NEXT:    addi a2, sp, 16
 ; RV64-NEXT:    vl1r.v v5, (a2) # vscale x 8-byte Folded Reload
-; RV64-NEXT:    vmv1r.v v0, v5
+; RV64-NEXT:    vmmv.m v0, v5
 ; RV64-NEXT:    csrr a2, vlenb
 ; RV64-NEXT:    li a3, 52
 ; RV64-NEXT:    mul a2, a2, a3
@@ -1121,9 +1121,9 @@ define {<8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>} @load_
 ; RV64-NEXT:    add a2, sp, a2
 ; RV64-NEXT:    addi a2, a2, 16
 ; RV64-NEXT:    vs4r.v v8, (a2) # vscale x 32-byte Folded Spill
-; RV64-NEXT:    vmv1r.v v0, v2
+; RV64-NEXT:    vmmv.m v0, v2
 ; RV64-NEXT:    vslideup.vi v20, v16, 4, v0.t
-; RV64-NEXT:    vmv1r.v v0, v5
+; RV64-NEXT:    vmmv.m v0, v5
 ; RV64-NEXT:    vrgather.vi v20, v24, 5, v0.t
 ; RV64-NEXT:    lui a2, 8
 ; RV64-NEXT:    addi a2, a2, 520
@@ -1159,12 +1159,12 @@ define {<8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>, <8 x i64>} @load_
 ; RV64-NEXT:    vl8r.v v24, (a2) # vscale x 64-byte Folded Reload
 ; RV64-NEXT:    vsetivli zero, 8, e64, m4, ta, mu
 ; RV64-NEXT:    vslideup.vi v8, v24, 6
-; RV64-NEXT:    vmv1r.v v0, v5
+; RV64-NEXT:    vmmv.m v0, v5
 ; RV64-NEXT:    vslideup.vi v8, v24, 1, v0.t
 ; RV64-NEXT:    li a2, 192
 ; RV64-NEXT:    vmv.s.x v3, a2
 ; RV64-NEXT:    vrgather.vi v12, v16, 2
-; RV64-NEXT:    vmv1r.v v0, v3
+; RV64-NEXT:    vmmv.m v0, v3
 ; RV64-NEXT:    vmerge.vvm v4, v12, v8, v0
 ; RV64-NEXT:    li a2, 1040
 ; RV64-NEXT:    vmv.s.x v0, a2
