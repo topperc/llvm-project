@@ -626,7 +626,7 @@ define <vscale x 16 x i1> @test_vp_splice_nxv16i1_masked(<vscale x 16 x i1> %va,
 ; NOVLDEP-NEXT:    vslideup.vx v10, v12, a0, v0.t
 ; NOVLDEP-NEXT:    vsetvli zero, zero, e8, m2, ta, ma
 ; NOVLDEP-NEXT:    vmsne.vi v8, v10, 0, v0.t
-; NOVLDEP-NEXT:    vmv1r.v v0, v8
+; NOVLDEP-NEXT:    vmmv.m v0, v8
 ; NOVLDEP-NEXT:    ret
 ;
 ; VLDEP-LABEL: test_vp_splice_nxv16i1_masked:
@@ -648,7 +648,7 @@ define <vscale x 16 x i1> @test_vp_splice_nxv16i1_masked(<vscale x 16 x i1> %va,
 ; VLDEP-NEXT:    vslideup.vx v10, v12, a0, v0.t
 ; VLDEP-NEXT:    vsetvli zero, zero, e8, m2, ta, ma
 ; VLDEP-NEXT:    vmsne.vi v8, v10, 0, v0.t
-; VLDEP-NEXT:    vmv1r.v v0, v8
+; VLDEP-NEXT:    vmmv.m v0, v8
 ; VLDEP-NEXT:    ret
   %v = call <vscale x 16 x i1> @llvm.experimental.vp.splice.nxv16i1(<vscale x 16 x i1> %va, <vscale x 16 x i1> %vb, i32 5, <vscale x 16 x i1> %mask, i32 %evla, i32 %evlb)
   ret <vscale x 16 x i1> %v
@@ -758,7 +758,7 @@ define <vscale x 32 x i1> @test_vp_splice_nxv32i1_masked(<vscale x 32 x i1> %va,
 ; NOVLDEP-NEXT:    vslideup.vx v16, v12, a0, v0.t
 ; NOVLDEP-NEXT:    vsetvli zero, zero, e8, m4, ta, ma
 ; NOVLDEP-NEXT:    vmsne.vi v8, v16, 0, v0.t
-; NOVLDEP-NEXT:    vmv1r.v v0, v8
+; NOVLDEP-NEXT:    vmmv.m v0, v8
 ; NOVLDEP-NEXT:    ret
 ;
 ; VLDEP-LABEL: test_vp_splice_nxv32i1_masked:
@@ -780,7 +780,7 @@ define <vscale x 32 x i1> @test_vp_splice_nxv32i1_masked(<vscale x 32 x i1> %va,
 ; VLDEP-NEXT:    vslideup.vx v16, v12, a0, v0.t
 ; VLDEP-NEXT:    vsetvli zero, zero, e8, m4, ta, ma
 ; VLDEP-NEXT:    vmsne.vi v8, v16, 0, v0.t
-; VLDEP-NEXT:    vmv1r.v v0, v8
+; VLDEP-NEXT:    vmmv.m v0, v8
 ; VLDEP-NEXT:    ret
   %v = call <vscale x 32 x i1> @llvm.experimental.vp.splice.nxv32i1(<vscale x 32 x i1> %va, <vscale x 32 x i1> %vb, i32 5, <vscale x 32 x i1> %mask, i32 %evla, i32 %evlb)
   ret <vscale x 32 x i1> %v
@@ -890,7 +890,7 @@ define <vscale x 64 x i1> @test_vp_splice_nxv64i1_masked(<vscale x 64 x i1> %va,
 ; NOVLDEP-NEXT:    vslideup.vx v8, v16, a0, v0.t
 ; NOVLDEP-NEXT:    vsetvli zero, zero, e8, m8, ta, ma
 ; NOVLDEP-NEXT:    vmsne.vi v16, v8, 0, v0.t
-; NOVLDEP-NEXT:    vmv1r.v v0, v16
+; NOVLDEP-NEXT:    vmmv.m v0, v16
 ; NOVLDEP-NEXT:    ret
 ;
 ; VLDEP-LABEL: test_vp_splice_nxv64i1_masked:
@@ -912,7 +912,7 @@ define <vscale x 64 x i1> @test_vp_splice_nxv64i1_masked(<vscale x 64 x i1> %va,
 ; VLDEP-NEXT:    vslideup.vx v8, v16, a0, v0.t
 ; VLDEP-NEXT:    vsetvli zero, zero, e8, m8, ta, ma
 ; VLDEP-NEXT:    vmsne.vi v16, v8, 0, v0.t
-; VLDEP-NEXT:    vmv1r.v v0, v16
+; VLDEP-NEXT:    vmmv.m v0, v16
 ; VLDEP-NEXT:    ret
   %v = call <vscale x 64 x i1> @llvm.experimental.vp.splice.nxv64i1(<vscale x 64 x i1> %va, <vscale x 64 x i1> %vb, i32 5, <vscale x 64 x i1> %mask, i32 %evla, i32 %evlb)
   ret <vscale x 64 x i1> %v

@@ -23,14 +23,14 @@ define <2 x i1> @v2i1(<2 x i1> %m) {
 ; RV32:       # %bb.0:
 ; RV32-NEXT:    vsetvli a0, zero, e8, mf8, ta, ma
 ; RV32-NEXT:    vmsbf.m v8, v0
-; RV32-NEXT:    vmv1r.v v0, v8
+; RV32-NEXT:    vmmv.m v0, v8
 ; RV32-NEXT:    ret
 ;
 ; RV64-LABEL: v2i1:
 ; RV64:       # %bb.0:
 ; RV64-NEXT:    vsetvli a0, zero, e8, mf8, ta, ma
 ; RV64-NEXT:    vmsbf.m v8, v0
-; RV64-NEXT:    vmv1r.v v0, v8
+; RV64-NEXT:    vmmv.m v0, v8
 ; RV64-NEXT:    ret
   %x = call <2 x i1> @llvm.mask.beforefirst(<2 x i1> %m)
   ret <2 x i1> %x
@@ -41,14 +41,14 @@ define <4 x i1> @v4i1(<4 x i1> %m) {
 ; RV32:       # %bb.0:
 ; RV32-NEXT:    vsetvli a0, zero, e8, mf4, ta, ma
 ; RV32-NEXT:    vmsbf.m v8, v0
-; RV32-NEXT:    vmv1r.v v0, v8
+; RV32-NEXT:    vmmv.m v0, v8
 ; RV32-NEXT:    ret
 ;
 ; RV64-LABEL: v4i1:
 ; RV64:       # %bb.0:
 ; RV64-NEXT:    vsetvli a0, zero, e8, mf4, ta, ma
 ; RV64-NEXT:    vmsbf.m v8, v0
-; RV64-NEXT:    vmv1r.v v0, v8
+; RV64-NEXT:    vmmv.m v0, v8
 ; RV64-NEXT:    ret
   %x = call <4 x i1> @llvm.mask.beforefirst(<4 x i1> %m)
   ret <4 x i1> %x
@@ -59,14 +59,14 @@ define <8 x i1> @v8i1(<8 x i1> %m) {
 ; RV32:       # %bb.0:
 ; RV32-NEXT:    vsetvli a0, zero, e8, mf2, ta, ma
 ; RV32-NEXT:    vmsbf.m v8, v0
-; RV32-NEXT:    vmv1r.v v0, v8
+; RV32-NEXT:    vmmv.m v0, v8
 ; RV32-NEXT:    ret
 ;
 ; RV64-LABEL: v8i1:
 ; RV64:       # %bb.0:
 ; RV64-NEXT:    vsetvli a0, zero, e8, mf2, ta, ma
 ; RV64-NEXT:    vmsbf.m v8, v0
-; RV64-NEXT:    vmv1r.v v0, v8
+; RV64-NEXT:    vmmv.m v0, v8
 ; RV64-NEXT:    ret
   %x = call <8 x i1> @llvm.mask.beforefirst(<8 x i1> %m)
   ret <8 x i1> %x
@@ -95,14 +95,14 @@ define <32 x i1> @v32i1(<32 x i1> %m) {
 ; RV32:       # %bb.0:
 ; RV32-NEXT:    vsetvli a0, zero, e8, m2, ta, ma
 ; RV32-NEXT:    vmsbf.m v8, v0
-; RV32-NEXT:    vmv1r.v v0, v8
+; RV32-NEXT:    vmmv.m v0, v8
 ; RV32-NEXT:    ret
 ;
 ; RV64-LABEL: v32i1:
 ; RV64:       # %bb.0:
 ; RV64-NEXT:    vsetvli a0, zero, e8, m2, ta, ma
 ; RV64-NEXT:    vmsbf.m v8, v0
-; RV64-NEXT:    vmv1r.v v0, v8
+; RV64-NEXT:    vmmv.m v0, v8
 ; RV64-NEXT:    ret
   %x = call <32 x i1> @llvm.mask.beforefirst(<32 x i1> %m)
   ret <32 x i1> %x
@@ -113,14 +113,14 @@ define <64 x i1> @v64i1(<64 x i1> %m) {
 ; RV32:       # %bb.0:
 ; RV32-NEXT:    vsetvli a0, zero, e8, m4, ta, ma
 ; RV32-NEXT:    vmsbf.m v8, v0
-; RV32-NEXT:    vmv1r.v v0, v8
+; RV32-NEXT:    vmmv.m v0, v8
 ; RV32-NEXT:    ret
 ;
 ; RV64-LABEL: v64i1:
 ; RV64:       # %bb.0:
 ; RV64-NEXT:    vsetvli a0, zero, e8, m4, ta, ma
 ; RV64-NEXT:    vmsbf.m v8, v0
-; RV64-NEXT:    vmv1r.v v0, v8
+; RV64-NEXT:    vmmv.m v0, v8
 ; RV64-NEXT:    ret
   %x = call <64 x i1> @llvm.mask.beforefirst(<64 x i1> %m)
   ret <64 x i1> %x
@@ -131,14 +131,14 @@ define <128 x i1> @v128i1(<128 x i1> %m) {
 ; RV32:       # %bb.0:
 ; RV32-NEXT:    vsetvli a0, zero, e8, m8, ta, ma
 ; RV32-NEXT:    vmsbf.m v8, v0
-; RV32-NEXT:    vmv1r.v v0, v8
+; RV32-NEXT:    vmmv.m v0, v8
 ; RV32-NEXT:    ret
 ;
 ; RV64-LABEL: v128i1:
 ; RV64:       # %bb.0:
 ; RV64-NEXT:    vsetvli a0, zero, e8, m8, ta, ma
 ; RV64-NEXT:    vmsbf.m v8, v0
-; RV64-NEXT:    vmv1r.v v0, v8
+; RV64-NEXT:    vmmv.m v0, v8
 ; RV64-NEXT:    ret
   %x = call <128 x i1> @llvm.mask.beforefirst(<128 x i1> %m)
   ret <128 x i1> %x
@@ -157,7 +157,7 @@ define <256 x i1> @v256i1(<256 x i1> %m) {
 ; RV32-NEXT:    vmand.mm v8, v10, v9
 ; RV32-NEXT:    vsetvli a0, zero, e8, m8, ta, ma
 ; RV32-NEXT:    vmsbf.m v9, v0
-; RV32-NEXT:    vmv1r.v v0, v9
+; RV32-NEXT:    vmmv.m v0, v9
 ; RV32-NEXT:    ret
 ;
 ; RV64-LABEL: v256i1:
@@ -172,7 +172,7 @@ define <256 x i1> @v256i1(<256 x i1> %m) {
 ; RV64-NEXT:    vmand.mm v8, v10, v9
 ; RV64-NEXT:    vsetvli a0, zero, e8, m8, ta, ma
 ; RV64-NEXT:    vmsbf.m v9, v0
-; RV64-NEXT:    vmv1r.v v0, v9
+; RV64-NEXT:    vmmv.m v0, v9
 ; RV64-NEXT:    ret
   %x = call <256 x i1> @llvm.mask.beforefirst(<256 x i1> %m)
   ret <256 x i1> %x

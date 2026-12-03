@@ -4116,7 +4116,7 @@ define half @vreduce_fminimum_v128f16(ptr %x) {
 ; ZVFH-NEXT:    vle16.v v24, (a0)
 ; ZVFH-NEXT:    vmfeq.vv v7, v24, v24
 ; ZVFH-NEXT:    vmerge.vvm v8, v16, v24, v0
-; ZVFH-NEXT:    vmv1r.v v0, v7
+; ZVFH-NEXT:    vmmv.m v0, v7
 ; ZVFH-NEXT:    vmerge.vvm v16, v24, v16, v0
 ; ZVFH-NEXT:    vfmin.vv v8, v16, v8
 ; ZVFH-NEXT:    vmfne.vv v16, v8, v8
@@ -4169,7 +4169,7 @@ define half @vreduce_fminimum_v128f16(ptr %x) {
 ; ZVFHMIN-NEXT:    vsetvli zero, zero, e32, m8, ta, ma
 ; ZVFHMIN-NEXT:    vmfeq.vv v7, v16, v16
 ; ZVFHMIN-NEXT:    vmerge.vvm v24, v8, v16, v0
-; ZVFHMIN-NEXT:    vmv1r.v v0, v7
+; ZVFHMIN-NEXT:    vmmv.m v0, v7
 ; ZVFHMIN-NEXT:    vmerge.vvm v8, v16, v8, v0
 ; ZVFHMIN-NEXT:    vfmin.vv v8, v8, v24
 ; ZVFHMIN-NEXT:    vsetvli zero, zero, e16, m4, ta, ma
@@ -4204,7 +4204,7 @@ define half @vreduce_fminimum_v128f16(ptr %x) {
 ; ZVFHMIN-NEXT:    vsetvli zero, zero, e32, m8, ta, ma
 ; ZVFHMIN-NEXT:    vmfeq.vv v7, v16, v16
 ; ZVFHMIN-NEXT:    vmerge.vvm v24, v8, v16, v0
-; ZVFHMIN-NEXT:    vmv1r.v v0, v7
+; ZVFHMIN-NEXT:    vmmv.m v0, v7
 ; ZVFHMIN-NEXT:    vmerge.vvm v8, v16, v8, v0
 ; ZVFHMIN-NEXT:    vfmin.vv v8, v8, v24
 ; ZVFHMIN-NEXT:    vsetvli zero, zero, e16, m4, ta, ma
@@ -4522,7 +4522,7 @@ define float @vreduce_fminimum_v64f32(ptr %x) {
 ; CHECK-NEXT:    vle32.v v24, (a0)
 ; CHECK-NEXT:    vmfeq.vv v7, v24, v24
 ; CHECK-NEXT:    vmerge.vvm v8, v16, v24, v0
-; CHECK-NEXT:    vmv1r.v v0, v7
+; CHECK-NEXT:    vmmv.m v0, v7
 ; CHECK-NEXT:    vmerge.vvm v16, v24, v16, v0
 ; CHECK-NEXT:    vfmin.vv v8, v16, v8
 ; CHECK-NEXT:    vmfne.vv v16, v8, v8
@@ -4600,7 +4600,7 @@ define float @vreduce_fminimum_v128f32(ptr %x) {
 ; CHECK-NEXT:    vmfeq.vv v6, v24, v24
 ; CHECK-NEXT:    addi a0, a0, 256
 ; CHECK-NEXT:    vle32.v v8, (a0)
-; CHECK-NEXT:    vmv1r.v v0, v7
+; CHECK-NEXT:    vmmv.m v0, v7
 ; CHECK-NEXT:    csrr a0, vlenb
 ; CHECK-NEXT:    slli a0, a0, 4
 ; CHECK-NEXT:    add a0, sp, a0
@@ -4613,11 +4613,11 @@ define float @vreduce_fminimum_v128f32(ptr %x) {
 ; CHECK-NEXT:    addi a0, a0, 16
 ; CHECK-NEXT:    vs8r.v v16, (a0) # vscale x 64-byte Folded Spill
 ; CHECK-NEXT:    vmfeq.vv v7, v8, v8
-; CHECK-NEXT:    vmv1r.v v0, v6
+; CHECK-NEXT:    vmmv.m v0, v6
 ; CHECK-NEXT:    addi a0, sp, 16
 ; CHECK-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; CHECK-NEXT:    vmerge.vvm v16, v24, v8, v0
-; CHECK-NEXT:    vmv1r.v v0, v7
+; CHECK-NEXT:    vmmv.m v0, v7
 ; CHECK-NEXT:    vmerge.vvm v8, v8, v24, v0
 ; CHECK-NEXT:    vfmin.vv v24, v8, v16
 ; CHECK-NEXT:    vmfeq.vv v0, v24, v24
@@ -4634,7 +4634,7 @@ define float @vreduce_fminimum_v128f32(ptr %x) {
 ; CHECK-NEXT:    vfmin.vv v16, v16, v8
 ; CHECK-NEXT:    vmfeq.vv v7, v16, v16
 ; CHECK-NEXT:    vmerge.vvm v8, v24, v16, v0
-; CHECK-NEXT:    vmv1r.v v0, v7
+; CHECK-NEXT:    vmmv.m v0, v7
 ; CHECK-NEXT:    vmerge.vvm v16, v16, v24, v0
 ; CHECK-NEXT:    vfmin.vv v8, v16, v8
 ; CHECK-NEXT:    vmfne.vv v16, v8, v8
@@ -4900,7 +4900,7 @@ define double @vreduce_fminimum_v32f64(ptr %x) {
 ; RV32-NEXT:    vle64.v v24, (a0)
 ; RV32-NEXT:    vmfeq.vv v7, v24, v24
 ; RV32-NEXT:    vmerge.vvm v8, v16, v24, v0
-; RV32-NEXT:    vmv1r.v v0, v7
+; RV32-NEXT:    vmmv.m v0, v7
 ; RV32-NEXT:    vmerge.vvm v16, v24, v16, v0
 ; RV32-NEXT:    vfmin.vv v8, v16, v8
 ; RV32-NEXT:    vmfne.vv v16, v8, v8
@@ -4924,7 +4924,7 @@ define double @vreduce_fminimum_v32f64(ptr %x) {
 ; RV64-NEXT:    vle64.v v24, (a0)
 ; RV64-NEXT:    vmfeq.vv v7, v24, v24
 ; RV64-NEXT:    vmerge.vvm v8, v16, v24, v0
-; RV64-NEXT:    vmv1r.v v0, v7
+; RV64-NEXT:    vmmv.m v0, v7
 ; RV64-NEXT:    vmerge.vvm v16, v24, v16, v0
 ; RV64-NEXT:    vfmin.vv v8, v16, v8
 ; RV64-NEXT:    vmfne.vv v16, v8, v8
@@ -5001,7 +5001,7 @@ define double @vreduce_fminimum_v64f64(ptr %x) {
 ; RV32-NEXT:    vmfeq.vv v6, v24, v24
 ; RV32-NEXT:    addi a0, a0, 256
 ; RV32-NEXT:    vle64.v v8, (a0)
-; RV32-NEXT:    vmv1r.v v0, v7
+; RV32-NEXT:    vmmv.m v0, v7
 ; RV32-NEXT:    csrr a0, vlenb
 ; RV32-NEXT:    slli a0, a0, 4
 ; RV32-NEXT:    add a0, sp, a0
@@ -5014,11 +5014,11 @@ define double @vreduce_fminimum_v64f64(ptr %x) {
 ; RV32-NEXT:    addi a0, a0, 16
 ; RV32-NEXT:    vs8r.v v16, (a0) # vscale x 64-byte Folded Spill
 ; RV32-NEXT:    vmfeq.vv v7, v8, v8
-; RV32-NEXT:    vmv1r.v v0, v6
+; RV32-NEXT:    vmmv.m v0, v6
 ; RV32-NEXT:    addi a0, sp, 16
 ; RV32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32-NEXT:    vmerge.vvm v16, v24, v8, v0
-; RV32-NEXT:    vmv1r.v v0, v7
+; RV32-NEXT:    vmmv.m v0, v7
 ; RV32-NEXT:    vmerge.vvm v8, v8, v24, v0
 ; RV32-NEXT:    vfmin.vv v24, v8, v16
 ; RV32-NEXT:    vmfeq.vv v0, v24, v24
@@ -5035,7 +5035,7 @@ define double @vreduce_fminimum_v64f64(ptr %x) {
 ; RV32-NEXT:    vfmin.vv v16, v16, v8
 ; RV32-NEXT:    vmfeq.vv v7, v16, v16
 ; RV32-NEXT:    vmerge.vvm v8, v24, v16, v0
-; RV32-NEXT:    vmv1r.v v0, v7
+; RV32-NEXT:    vmmv.m v0, v7
 ; RV32-NEXT:    vmerge.vvm v16, v16, v24, v0
 ; RV32-NEXT:    vfmin.vv v8, v16, v8
 ; RV32-NEXT:    vmfne.vv v16, v8, v8
@@ -5100,7 +5100,7 @@ define double @vreduce_fminimum_v64f64(ptr %x) {
 ; RV64-NEXT:    vmfeq.vv v6, v24, v24
 ; RV64-NEXT:    addi a0, a0, 256
 ; RV64-NEXT:    vle64.v v8, (a0)
-; RV64-NEXT:    vmv1r.v v0, v7
+; RV64-NEXT:    vmmv.m v0, v7
 ; RV64-NEXT:    csrr a0, vlenb
 ; RV64-NEXT:    slli a0, a0, 4
 ; RV64-NEXT:    add a0, sp, a0
@@ -5113,11 +5113,11 @@ define double @vreduce_fminimum_v64f64(ptr %x) {
 ; RV64-NEXT:    addi a0, a0, 16
 ; RV64-NEXT:    vs8r.v v16, (a0) # vscale x 64-byte Folded Spill
 ; RV64-NEXT:    vmfeq.vv v7, v8, v8
-; RV64-NEXT:    vmv1r.v v0, v6
+; RV64-NEXT:    vmmv.m v0, v6
 ; RV64-NEXT:    addi a0, sp, 16
 ; RV64-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV64-NEXT:    vmerge.vvm v16, v24, v8, v0
-; RV64-NEXT:    vmv1r.v v0, v7
+; RV64-NEXT:    vmmv.m v0, v7
 ; RV64-NEXT:    vmerge.vvm v8, v8, v24, v0
 ; RV64-NEXT:    vfmin.vv v24, v8, v16
 ; RV64-NEXT:    vmfeq.vv v0, v24, v24
@@ -5134,7 +5134,7 @@ define double @vreduce_fminimum_v64f64(ptr %x) {
 ; RV64-NEXT:    vfmin.vv v16, v16, v8
 ; RV64-NEXT:    vmfeq.vv v7, v16, v16
 ; RV64-NEXT:    vmerge.vvm v8, v24, v16, v0
-; RV64-NEXT:    vmv1r.v v0, v7
+; RV64-NEXT:    vmmv.m v0, v7
 ; RV64-NEXT:    vmerge.vvm v16, v16, v24, v0
 ; RV64-NEXT:    vfmin.vv v8, v16, v8
 ; RV64-NEXT:    vmfne.vv v16, v8, v8
@@ -5309,7 +5309,7 @@ define half @vreduce_fmaximum_v128f16(ptr %x) {
 ; ZVFH-NEXT:    vle16.v v24, (a0)
 ; ZVFH-NEXT:    vmfeq.vv v7, v24, v24
 ; ZVFH-NEXT:    vmerge.vvm v8, v16, v24, v0
-; ZVFH-NEXT:    vmv1r.v v0, v7
+; ZVFH-NEXT:    vmmv.m v0, v7
 ; ZVFH-NEXT:    vmerge.vvm v16, v24, v16, v0
 ; ZVFH-NEXT:    vfmax.vv v8, v16, v8
 ; ZVFH-NEXT:    vmfne.vv v16, v8, v8
@@ -5362,7 +5362,7 @@ define half @vreduce_fmaximum_v128f16(ptr %x) {
 ; ZVFHMIN-NEXT:    vsetvli zero, zero, e32, m8, ta, ma
 ; ZVFHMIN-NEXT:    vmfeq.vv v7, v16, v16
 ; ZVFHMIN-NEXT:    vmerge.vvm v24, v8, v16, v0
-; ZVFHMIN-NEXT:    vmv1r.v v0, v7
+; ZVFHMIN-NEXT:    vmmv.m v0, v7
 ; ZVFHMIN-NEXT:    vmerge.vvm v8, v16, v8, v0
 ; ZVFHMIN-NEXT:    vfmax.vv v8, v8, v24
 ; ZVFHMIN-NEXT:    vsetvli zero, zero, e16, m4, ta, ma
@@ -5397,7 +5397,7 @@ define half @vreduce_fmaximum_v128f16(ptr %x) {
 ; ZVFHMIN-NEXT:    vsetvli zero, zero, e32, m8, ta, ma
 ; ZVFHMIN-NEXT:    vmfeq.vv v7, v16, v16
 ; ZVFHMIN-NEXT:    vmerge.vvm v24, v8, v16, v0
-; ZVFHMIN-NEXT:    vmv1r.v v0, v7
+; ZVFHMIN-NEXT:    vmmv.m v0, v7
 ; ZVFHMIN-NEXT:    vmerge.vvm v8, v16, v8, v0
 ; ZVFHMIN-NEXT:    vfmax.vv v8, v8, v24
 ; ZVFHMIN-NEXT:    vsetvli zero, zero, e16, m4, ta, ma
@@ -5715,7 +5715,7 @@ define float @vreduce_fmaximum_v64f32(ptr %x) {
 ; CHECK-NEXT:    vle32.v v24, (a0)
 ; CHECK-NEXT:    vmfeq.vv v7, v24, v24
 ; CHECK-NEXT:    vmerge.vvm v8, v16, v24, v0
-; CHECK-NEXT:    vmv1r.v v0, v7
+; CHECK-NEXT:    vmmv.m v0, v7
 ; CHECK-NEXT:    vmerge.vvm v16, v24, v16, v0
 ; CHECK-NEXT:    vfmax.vv v8, v16, v8
 ; CHECK-NEXT:    vmfne.vv v16, v8, v8
@@ -5793,7 +5793,7 @@ define float @vreduce_fmaximum_v128f32(ptr %x) {
 ; CHECK-NEXT:    vmfeq.vv v6, v24, v24
 ; CHECK-NEXT:    addi a0, a0, 256
 ; CHECK-NEXT:    vle32.v v8, (a0)
-; CHECK-NEXT:    vmv1r.v v0, v7
+; CHECK-NEXT:    vmmv.m v0, v7
 ; CHECK-NEXT:    csrr a0, vlenb
 ; CHECK-NEXT:    slli a0, a0, 4
 ; CHECK-NEXT:    add a0, sp, a0
@@ -5806,11 +5806,11 @@ define float @vreduce_fmaximum_v128f32(ptr %x) {
 ; CHECK-NEXT:    addi a0, a0, 16
 ; CHECK-NEXT:    vs8r.v v16, (a0) # vscale x 64-byte Folded Spill
 ; CHECK-NEXT:    vmfeq.vv v7, v8, v8
-; CHECK-NEXT:    vmv1r.v v0, v6
+; CHECK-NEXT:    vmmv.m v0, v6
 ; CHECK-NEXT:    addi a0, sp, 16
 ; CHECK-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; CHECK-NEXT:    vmerge.vvm v16, v24, v8, v0
-; CHECK-NEXT:    vmv1r.v v0, v7
+; CHECK-NEXT:    vmmv.m v0, v7
 ; CHECK-NEXT:    vmerge.vvm v8, v8, v24, v0
 ; CHECK-NEXT:    vfmax.vv v24, v8, v16
 ; CHECK-NEXT:    vmfeq.vv v0, v24, v24
@@ -5827,7 +5827,7 @@ define float @vreduce_fmaximum_v128f32(ptr %x) {
 ; CHECK-NEXT:    vfmax.vv v16, v16, v8
 ; CHECK-NEXT:    vmfeq.vv v7, v16, v16
 ; CHECK-NEXT:    vmerge.vvm v8, v24, v16, v0
-; CHECK-NEXT:    vmv1r.v v0, v7
+; CHECK-NEXT:    vmmv.m v0, v7
 ; CHECK-NEXT:    vmerge.vvm v16, v16, v24, v0
 ; CHECK-NEXT:    vfmax.vv v8, v16, v8
 ; CHECK-NEXT:    vmfne.vv v16, v8, v8
@@ -6093,7 +6093,7 @@ define double @vreduce_fmaximum_v32f64(ptr %x) {
 ; RV32-NEXT:    vle64.v v24, (a0)
 ; RV32-NEXT:    vmfeq.vv v7, v24, v24
 ; RV32-NEXT:    vmerge.vvm v8, v16, v24, v0
-; RV32-NEXT:    vmv1r.v v0, v7
+; RV32-NEXT:    vmmv.m v0, v7
 ; RV32-NEXT:    vmerge.vvm v16, v24, v16, v0
 ; RV32-NEXT:    vfmax.vv v8, v16, v8
 ; RV32-NEXT:    vmfne.vv v16, v8, v8
@@ -6117,7 +6117,7 @@ define double @vreduce_fmaximum_v32f64(ptr %x) {
 ; RV64-NEXT:    vle64.v v24, (a0)
 ; RV64-NEXT:    vmfeq.vv v7, v24, v24
 ; RV64-NEXT:    vmerge.vvm v8, v16, v24, v0
-; RV64-NEXT:    vmv1r.v v0, v7
+; RV64-NEXT:    vmmv.m v0, v7
 ; RV64-NEXT:    vmerge.vvm v16, v24, v16, v0
 ; RV64-NEXT:    vfmax.vv v8, v16, v8
 ; RV64-NEXT:    vmfne.vv v16, v8, v8
@@ -6194,7 +6194,7 @@ define double @vreduce_fmaximum_v64f64(ptr %x) {
 ; RV32-NEXT:    vmfeq.vv v6, v24, v24
 ; RV32-NEXT:    addi a0, a0, 256
 ; RV32-NEXT:    vle64.v v8, (a0)
-; RV32-NEXT:    vmv1r.v v0, v7
+; RV32-NEXT:    vmmv.m v0, v7
 ; RV32-NEXT:    csrr a0, vlenb
 ; RV32-NEXT:    slli a0, a0, 4
 ; RV32-NEXT:    add a0, sp, a0
@@ -6207,11 +6207,11 @@ define double @vreduce_fmaximum_v64f64(ptr %x) {
 ; RV32-NEXT:    addi a0, a0, 16
 ; RV32-NEXT:    vs8r.v v16, (a0) # vscale x 64-byte Folded Spill
 ; RV32-NEXT:    vmfeq.vv v7, v8, v8
-; RV32-NEXT:    vmv1r.v v0, v6
+; RV32-NEXT:    vmmv.m v0, v6
 ; RV32-NEXT:    addi a0, sp, 16
 ; RV32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32-NEXT:    vmerge.vvm v16, v24, v8, v0
-; RV32-NEXT:    vmv1r.v v0, v7
+; RV32-NEXT:    vmmv.m v0, v7
 ; RV32-NEXT:    vmerge.vvm v8, v8, v24, v0
 ; RV32-NEXT:    vfmax.vv v24, v8, v16
 ; RV32-NEXT:    vmfeq.vv v0, v24, v24
@@ -6228,7 +6228,7 @@ define double @vreduce_fmaximum_v64f64(ptr %x) {
 ; RV32-NEXT:    vfmax.vv v16, v16, v8
 ; RV32-NEXT:    vmfeq.vv v7, v16, v16
 ; RV32-NEXT:    vmerge.vvm v8, v24, v16, v0
-; RV32-NEXT:    vmv1r.v v0, v7
+; RV32-NEXT:    vmmv.m v0, v7
 ; RV32-NEXT:    vmerge.vvm v16, v16, v24, v0
 ; RV32-NEXT:    vfmax.vv v8, v16, v8
 ; RV32-NEXT:    vmfne.vv v16, v8, v8
@@ -6293,7 +6293,7 @@ define double @vreduce_fmaximum_v64f64(ptr %x) {
 ; RV64-NEXT:    vmfeq.vv v6, v24, v24
 ; RV64-NEXT:    addi a0, a0, 256
 ; RV64-NEXT:    vle64.v v8, (a0)
-; RV64-NEXT:    vmv1r.v v0, v7
+; RV64-NEXT:    vmmv.m v0, v7
 ; RV64-NEXT:    csrr a0, vlenb
 ; RV64-NEXT:    slli a0, a0, 4
 ; RV64-NEXT:    add a0, sp, a0
@@ -6306,11 +6306,11 @@ define double @vreduce_fmaximum_v64f64(ptr %x) {
 ; RV64-NEXT:    addi a0, a0, 16
 ; RV64-NEXT:    vs8r.v v16, (a0) # vscale x 64-byte Folded Spill
 ; RV64-NEXT:    vmfeq.vv v7, v8, v8
-; RV64-NEXT:    vmv1r.v v0, v6
+; RV64-NEXT:    vmmv.m v0, v6
 ; RV64-NEXT:    addi a0, sp, 16
 ; RV64-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV64-NEXT:    vmerge.vvm v16, v24, v8, v0
-; RV64-NEXT:    vmv1r.v v0, v7
+; RV64-NEXT:    vmmv.m v0, v7
 ; RV64-NEXT:    vmerge.vvm v8, v8, v24, v0
 ; RV64-NEXT:    vfmax.vv v24, v8, v16
 ; RV64-NEXT:    vmfeq.vv v0, v24, v24
@@ -6327,7 +6327,7 @@ define double @vreduce_fmaximum_v64f64(ptr %x) {
 ; RV64-NEXT:    vfmax.vv v16, v16, v8
 ; RV64-NEXT:    vmfeq.vv v7, v16, v16
 ; RV64-NEXT:    vmerge.vvm v8, v24, v16, v0
-; RV64-NEXT:    vmv1r.v v0, v7
+; RV64-NEXT:    vmmv.m v0, v7
 ; RV64-NEXT:    vmerge.vvm v16, v16, v24, v0
 ; RV64-NEXT:    vfmax.vv v8, v16, v8
 ; RV64-NEXT:    vmfne.vv v16, v8, v8

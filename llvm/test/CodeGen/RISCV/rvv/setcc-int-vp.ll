@@ -1086,7 +1086,7 @@ define <vscale x 128 x i1> @icmp_eq_vx_nxv128i8(<vscale x 128 x i8> %va, i8 %b, 
 ; CHECK-NEXT:    vsetvli a1, zero, e8, m8, ta, ma
 ; CHECK-NEXT:    vmseq.vx v24, v16, a0
 ; CHECK-NEXT:    vmseq.vx v0, v8, a0
-; CHECK-NEXT:    vmv1r.v v8, v24
+; CHECK-NEXT:    vmmv.m v8, v24
 ; CHECK-NEXT:    ret
   %elt.head = insertelement <vscale x 128 x i8> poison, i8 %b, i8 0
   %vb = shufflevector <vscale x 128 x i8> %elt.head, <vscale x 128 x i8> poison, <vscale x 128 x i32> zeroinitializer
@@ -1100,7 +1100,7 @@ define <vscale x 128 x i1> @icmp_eq_vx_swap_nxv128i8(<vscale x 128 x i8> %va, i8
 ; CHECK-NEXT:    vsetvli a1, zero, e8, m8, ta, ma
 ; CHECK-NEXT:    vmseq.vx v24, v16, a0
 ; CHECK-NEXT:    vmseq.vx v0, v8, a0
-; CHECK-NEXT:    vmv1r.v v8, v24
+; CHECK-NEXT:    vmmv.m v8, v24
 ; CHECK-NEXT:    ret
   %elt.head = insertelement <vscale x 128 x i8> poison, i8 %b, i8 0
   %vb = shufflevector <vscale x 128 x i8> %elt.head, <vscale x 128 x i8> poison, <vscale x 128 x i32> zeroinitializer

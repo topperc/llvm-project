@@ -597,7 +597,7 @@ define <256 x i1> @icmp_eq_vx_v256i8(<256 x i8> %va, i8 %b, <256 x i1> %m, i32 z
 ; CHECK-NEXT:    vsetvli zero, a1, e8, m8, ta, ma
 ; CHECK-NEXT:    vmseq.vx v24, v16, a0
 ; CHECK-NEXT:    vmseq.vx v0, v8, a0
-; CHECK-NEXT:    vmv1r.v v8, v24
+; CHECK-NEXT:    vmmv.m v8, v24
 ; CHECK-NEXT:    ret
   %elt.head = insertelement <256 x i8> poison, i8 %b, i32 0
   %vb = shufflevector <256 x i8> %elt.head, <256 x i8> poison, <256 x i32> zeroinitializer
@@ -612,7 +612,7 @@ define <256 x i1> @icmp_eq_vx_swap_v256i8(<256 x i8> %va, i8 %b, <256 x i1> %m, 
 ; CHECK-NEXT:    vsetvli zero, a1, e8, m8, ta, ma
 ; CHECK-NEXT:    vmseq.vx v24, v16, a0
 ; CHECK-NEXT:    vmseq.vx v0, v8, a0
-; CHECK-NEXT:    vmv1r.v v8, v24
+; CHECK-NEXT:    vmmv.m v8, v24
 ; CHECK-NEXT:    ret
   %elt.head = insertelement <256 x i8> poison, i8 %b, i32 0
   %vb = shufflevector <256 x i8> %elt.head, <256 x i8> poison, <256 x i32> zeroinitializer

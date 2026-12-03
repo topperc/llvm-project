@@ -69,7 +69,7 @@ define void @test_masked_store_success_v4f16(<4 x half> %x, ptr %ptr, <4 x i1> %
 ; RISCV-NEXT:    vsetivli zero, 2, e8, mf8, ta, ma
 ; RISCV-NEXT:    vmsne.vi v8, v8, 0
 ; RISCV-NEXT:    vmv.v.i v10, 0
-; RISCV-NEXT:    vmv1r.v v0, v8
+; RISCV-NEXT:    vmmv.m v0, v8
 ; RISCV-NEXT:    vmerge.vim v11, v10, 1, v0
 ; RISCV-NEXT:    vslidedown.vi v11, v11, 1
 ; RISCV-NEXT:    vmv.x.s a3, v11
@@ -208,14 +208,14 @@ define void @test_masked_store_success_v8f16(<8 x half> %x, ptr %ptr, <8 x i1> %
 ; RISCV-NEXT:    vsetivli zero, 4, e8, mf4, ta, ma
 ; RISCV-NEXT:    vmsne.vi v11, v9, 0
 ; RISCV-NEXT:    vmv.v.i v10, 0
-; RISCV-NEXT:    vmv1r.v v0, v11
+; RISCV-NEXT:    vmmv.m v0, v11
 ; RISCV-NEXT:    vmerge.vim v9, v10, 1, v0
 ; RISCV-NEXT:    vsetivli zero, 2, e8, mf4, ta, ma
 ; RISCV-NEXT:    vslidedown.vi v9, v9, 2
 ; RISCV-NEXT:    vsetivli zero, 2, e8, mf8, ta, ma
 ; RISCV-NEXT:    vmsne.vi v9, v9, 0
 ; RISCV-NEXT:    vmv.v.i v12, 0
-; RISCV-NEXT:    vmv1r.v v0, v9
+; RISCV-NEXT:    vmmv.m v0, v9
 ; RISCV-NEXT:    vmerge.vim v13, v12, 1, v0
 ; RISCV-NEXT:    vslidedown.vi v13, v13, 1
 ; RISCV-NEXT:    vmv.x.s a3, v13
@@ -234,7 +234,7 @@ define void @test_masked_store_success_v8f16(<8 x half> %x, ptr %ptr, <8 x i1> %
 ; RISCV-NEXT:    vslidedown.vi v10, v10, 2
 ; RISCV-NEXT:    vsetivli zero, 2, e8, mf8, ta, ma
 ; RISCV-NEXT:    vmsne.vi v10, v10, 0
-; RISCV-NEXT:    vmv1r.v v0, v10
+; RISCV-NEXT:    vmmv.m v0, v10
 ; RISCV-NEXT:    vmerge.vim v13, v12, 1, v0
 ; RISCV-NEXT:    vslidedown.vi v13, v13, 1
 ; RISCV-NEXT:    vmv.x.s a4, v13

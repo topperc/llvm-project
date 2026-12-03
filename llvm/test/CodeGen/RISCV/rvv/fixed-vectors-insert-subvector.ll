@@ -560,7 +560,7 @@ define <vscale x 2 x i1> @insert_nxv2i1_v4i1_0(<vscale x 2 x i1> %v, ptr %svp) {
 ; VLS-NEXT:    vmv.v.i v9, 0
 ; VLS-NEXT:    vlm.v v8, (a0)
 ; VLS-NEXT:    vmerge.vim v10, v9, 1, v0
-; VLS-NEXT:    vmv1r.v v0, v8
+; VLS-NEXT:    vmmv.m v0, v8
 ; VLS-NEXT:    vsetvli zero, zero, e8, mf4, tu, ma
 ; VLS-NEXT:    vmerge.vim v10, v9, 1, v0
 ; VLS-NEXT:    vsetvli zero, zero, e8, mf4, ta, ma

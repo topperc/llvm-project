@@ -7,7 +7,7 @@ define <vscale x 1 x i1> @nxv1i1(<vscale x 1 x i1> %m) {
 ; CHECK:       # %bb.0:
 ; CHECK-NEXT:    vsetvli a0, zero, e8, mf8, ta, ma
 ; CHECK-NEXT:    vmsbf.m v8, v0
-; CHECK-NEXT:    vmv1r.v v0, v8
+; CHECK-NEXT:    vmmv.m v0, v8
 ; CHECK-NEXT:    ret
   %x = call <vscale x 1 x i1> @llvm.mask.beforefirst(<vscale x 1 x i1> %m)
   ret <vscale x 1 x i1> %x
@@ -18,7 +18,7 @@ define <vscale x 2 x i1> @nxv2i1(<vscale x 2 x i1> %m) {
 ; CHECK:       # %bb.0:
 ; CHECK-NEXT:    vsetvli a0, zero, e8, mf4, ta, ma
 ; CHECK-NEXT:    vmsbf.m v8, v0
-; CHECK-NEXT:    vmv1r.v v0, v8
+; CHECK-NEXT:    vmmv.m v0, v8
 ; CHECK-NEXT:    ret
   %x = call <vscale x 2 x i1> @llvm.mask.beforefirst(<vscale x 2 x i1> %m)
   ret <vscale x 2 x i1> %x
@@ -29,7 +29,7 @@ define <vscale x 4 x i1> @nxv4i1(<vscale x 4 x i1> %m) {
 ; CHECK:       # %bb.0:
 ; CHECK-NEXT:    vsetvli a0, zero, e8, mf2, ta, ma
 ; CHECK-NEXT:    vmsbf.m v8, v0
-; CHECK-NEXT:    vmv1r.v v0, v8
+; CHECK-NEXT:    vmmv.m v0, v8
 ; CHECK-NEXT:    ret
   %x = call <vscale x 4 x i1> @llvm.mask.beforefirst(<vscale x 4 x i1> %m)
   ret <vscale x 4 x i1> %x
@@ -51,7 +51,7 @@ define <vscale x 16 x i1> @nxv16i1(<vscale x 16 x i1> %m) {
 ; CHECK:       # %bb.0:
 ; CHECK-NEXT:    vsetvli a0, zero, e8, m2, ta, ma
 ; CHECK-NEXT:    vmsbf.m v8, v0
-; CHECK-NEXT:    vmv1r.v v0, v8
+; CHECK-NEXT:    vmmv.m v0, v8
 ; CHECK-NEXT:    ret
   %x = call <vscale x 16 x i1> @llvm.mask.beforefirst(<vscale x 16 x i1> %m)
   ret <vscale x 16 x i1> %x
@@ -62,7 +62,7 @@ define <vscale x 32 x i1> @nxv32i1(<vscale x 32 x i1> %m) {
 ; CHECK:       # %bb.0:
 ; CHECK-NEXT:    vsetvli a0, zero, e8, m4, ta, ma
 ; CHECK-NEXT:    vmsbf.m v8, v0
-; CHECK-NEXT:    vmv1r.v v0, v8
+; CHECK-NEXT:    vmmv.m v0, v8
 ; CHECK-NEXT:    ret
   %x = call <vscale x 32 x i1> @llvm.mask.beforefirst(<vscale x 32 x i1> %m)
   ret <vscale x 32 x i1> %x
@@ -73,7 +73,7 @@ define <vscale x 64 x i1> @nxv64i1(<vscale x 64 x i1> %m) {
 ; CHECK:       # %bb.0:
 ; CHECK-NEXT:    vsetvli a0, zero, e8, m8, ta, ma
 ; CHECK-NEXT:    vmsbf.m v8, v0
-; CHECK-NEXT:    vmv1r.v v0, v8
+; CHECK-NEXT:    vmmv.m v0, v8
 ; CHECK-NEXT:    ret
   %x = call <vscale x 64 x i1> @llvm.mask.beforefirst(<vscale x 64 x i1> %m)
   ret <vscale x 64 x i1> %x
@@ -86,7 +86,7 @@ define <vscale x 3 x i1> @nxv3i1(<vscale x 3 x i1> %m) {
 ; CHECK:       # %bb.0:
 ; CHECK-NEXT:    vsetvli a0, zero, e8, mf2, ta, ma
 ; CHECK-NEXT:    vmsbf.m v8, v0
-; CHECK-NEXT:    vmv1r.v v0, v8
+; CHECK-NEXT:    vmmv.m v0, v8
 ; CHECK-NEXT:    ret
   %x = call <vscale x 3 x i1> @llvm.mask.beforefirst(<vscale x 3 x i1> %m)
   ret <vscale x 3 x i1> %x
@@ -105,7 +105,7 @@ define <vscale x 128 x i1> @nxv128i1(<vscale x 128 x i1> %m) {
 ; CHECK-NEXT:    vmsbf.m v10, v8
 ; CHECK-NEXT:    vmandn.mm v8, v10, v9
 ; CHECK-NEXT:    vmsbf.m v9, v0
-; CHECK-NEXT:    vmv1r.v v0, v9
+; CHECK-NEXT:    vmmv.m v0, v9
 ; CHECK-NEXT:    ret
   %x = call <vscale x 128 x i1> @llvm.mask.beforefirst(<vscale x 128 x i1> %m)
   ret <vscale x 128 x i1> %x
